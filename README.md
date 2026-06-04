@@ -4,7 +4,6 @@
 <h2 align="center">💻 Software Engineer</h2>
 <p align="center"> 
   <img src="https://komarev.com/ghpvc/?username=AhmedHossam777&label=Profile%20views&color=58A6FF&style=flat" alt="Profile views"/> 
-  <img src="https://img.shields.io/github/followers/AhmedHossam777?label=Followers&style=flat&color=58A6FF" alt="GitHub followers"/>
 </p>
 <br/>
 <div align="center">
