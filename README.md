@@ -58,7 +58,7 @@ confidence.
 
 ---
 
-<h2 align="center">🌐 Connect with Me</h2>
+<!-- <h2 align="center">🌐 Connect with Me</h2>
 
 <p align="center">
   <a href="https://linkedin.com/in/ahmed-hossam-8319a1214/" target="_blank">
@@ -70,7 +70,7 @@ confidence.
   <a href="mailto:ahmedhossam9226@gmail.com" target="_blank">
     <img src="https://skillicons.dev/icons?i=gmail" alt="Gmail"/>
   </a>
-</p>
+</p> -->
 
 <div align="center">
   <img src="https://capsule-render.vercel.app/api?type=waving&color=0:434343,100:000000&height=100&section=footer" width="100%" alt="Footer"/>
