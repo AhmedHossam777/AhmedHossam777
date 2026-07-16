@@ -15,27 +15,26 @@
 
 ---
 
-<h2 align="center">👨‍💻 About Me</h2>
+<h2 align="center">About Me</h2>
 
 <div align="center">
 
-Software Engineer who builds **backend systems** end to end — from designing robust APIs and
-data models to shipping and running them in production. I work across the stack with **React**
-on the front end and apply **DevOps** practices to automate, containerize, and deploy with
-confidence.
+Backend-focused Software Engineer who designs and ships scalable, production-ready systems.
+I build robust APIs and services, deliver responsive interfaces with **React**, and apply
+**DevOps** practices to automate and deploy with confidence — with a constant emphasis on
+clean architecture and maintainable code.
 
 </div>
 
-- ⚙️ &nbsp;**Backend** — Designing scalable, well-structured APIs, services, and databases
-- 🚀 &nbsp;**DevOps** — Containerization, CI/CD, and automated, reliable deployments
-- 🎨 &nbsp;**Frontend** — Building clean, responsive interfaces with **React**
-- 🌱 &nbsp;Continuously deepening my skills in **System Design**
-- 💡 &nbsp;Focused on clean architecture, maintainable code, and solving real problems
-- 📫 &nbsp;Open to opportunities — reach me at **ahmedhossam9226@gmail.com**
+<div align="center">
+
+**Backend** &nbsp;·&nbsp; APIs, services & databases &nbsp;&nbsp;|&nbsp;&nbsp; **DevOps** &nbsp;·&nbsp; CI/CD, containers & deployment &nbsp;&nbsp;|&nbsp;&nbsp; **Frontend** &nbsp;·&nbsp; React
+
+</div>
 
 ---
 
-<h2 align="center">🛠 Tech Stack</h2>
+<h2 align="center">Tech Stack</h2>
 
 <p align="center">
   <a href="https://skillicons.dev">
@@ -45,33 +44,10 @@ confidence.
 
 ---
 
-<h2 align="center">📊 GitHub Statistics</h2>
+<h2 align="center">GitHub Statistics</h2>
 
 <div align="center">
-  <img width="45%" src="https://github-readme-stats-fast.vercel.app/api?username=AhmedHossam777&show_icons=true&theme=dark&hide_border=true" alt="GitHub Stats" />
-  <img width="45%" src="https://github-readme-stats-fast.vercel.app/api/streak?username=AhmedHossam777&theme=dark&hide_border=true" alt="GitHub Streak" />
-</div>
-
-<div align="center">
-  <img width="45%" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=AhmedHossam777&layout=compact&theme=dark&hide_border=true" alt="Top Languages" />
-</div>
-
----
-
-<!-- <h2 align="center">🌐 Connect with Me</h2>
-
-<p align="center">
-  <a href="https://linkedin.com/in/ahmed-hossam-8319a1214/" target="_blank">
-    <img src="https://skillicons.dev/icons?i=linkedin" alt="LinkedIn"/>
-  </a>
-  <a href="https://leetcode.com/u/AhmedHossam111/" target="_blank">
-    <img src="https://img.icons8.com/?size=50&id=9L16NypUzu38&format=png&color=000000" alt="LeetCode"/>
-  </a>
-  <a href="mailto:ahmedhossam9226@gmail.com" target="_blank">
-    <img src="https://skillicons.dev/icons?i=gmail" alt="Gmail"/>
-  </a>
-</p> -->
-
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:434343,100:000000&height=100&section=footer" width="100%" alt="Footer"/>
+  <img width="42%" src="https://github-readme-stats-fast.vercel.app/api?username=AhmedHossam777&show_icons=true&hide_border=true&theme=transparent&hide_title=true&hide=contribs&icon_color=58A6FF&text_color=8b949e&card_width=400" alt="GitHub Stats" />
+  &nbsp;&nbsp;
+  <img width="42%" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=AhmedHossam777&layout=compact&hide_border=true&theme=transparent&hide_title=true&text_color=8b949e&langs_count=8" alt="Top Languages" />
 </div>
