@@ -44,10 +44,8 @@ clean architecture and maintainable code.
 
 ---
 
-<h2 align="center">GitHub Statistics</h2>
-
 <div align="center">
-  <img width="42%" src="https://github-readme-stats-fast.vercel.app/api?username=AhmedHossam777&show_icons=true&hide_border=true&theme=transparent&hide_title=true&hide=contribs&icon_color=58A6FF&text_color=8b949e&card_width=400" alt="GitHub Stats" />
-  &nbsp;&nbsp;
-  <img width="42%" src="https://github-readme-stats-fast.vercel.app/api/top-langs/?username=AhmedHossam777&layout=compact&hide_border=true&theme=transparent&hide_title=true&text_color=8b949e&langs_count=8" alt="Top Languages" />
+<p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=AhmedHossam777&show_icons=true&locale=en" alt="AhmedHossam777" /></p>
+
+<p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=AhmedHossam777&" alt="AhmedHossam777" /></p>
 </div>
