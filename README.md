@@ -47,5 +47,7 @@ clean architecture and maintainable code.
 <div align="center">
 <p>&nbsp;<img align="center" src="https://github-readme-stats.vercel.app/api?username=AhmedHossam777&show_icons=true&locale=en" alt="AhmedHossam777" /></p>
 
+<p><img align="center" src="https://github-readme-stats.vercel.app/api/top-langs/?username=AhmedHossam777&layout=compact" alt="Top Programming Languages" /></p>
+
 <p><img align="center" src="https://github-readme-streak-stats.herokuapp.com/?user=AhmedHossam777&" alt="AhmedHossam777" /></p>
 </div>
