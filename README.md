@@ -6,8 +6,11 @@
   <a href="https://drive.google.com/file/d/1BuS1odRQ_rAHLSWGX15XlYhADAMrbUS1/view?usp=drive_link"><img src="https://img.shields.io/badge/Resume-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Resume"/></a>
 </p>
 
-[![AhmedHossam777's GitHub stats](https://gitshine.com/card/AhmedHossam777?theme=dark)](https://gitshine.com/stats/AhmedHossam777)
-
+<p align="center">
+  <a href="https://gitshine.com/stats/AhmedHossam777">
+    <img src="https://gitshine.com/card/AhmedHossam777?theme=dark&amp;layout=compact" alt="AhmedHossam777's GitHub stats" />
+  </a>
+</p>
 
 <h2 align="center">Tech Stack</h2>
 
