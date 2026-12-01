@@ -1,0 +1,37 @@
+name: Update profile stats
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - README.md
+      - scripts/generate_profile_stats.py
+      - .github/workflows/update-profile-stats.yml
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate stats cards
+        run: python3 scripts/generate_profile_stats.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit updated cards
+        run: |
+          git add assets/github-stats.svg assets/top-langs.svg
+          if git diff --cached --quiet; then
+            echo "Profile stats are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update generated profile stats"
+          git push
