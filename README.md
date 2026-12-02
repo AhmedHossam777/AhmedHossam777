@@ -9,7 +9,7 @@
 
 <p align="center">
   <a href="https://gitshine.com/stats/AhmedHossam777">
-    <img src="https://gitshine.com/card/AhmedHossam777?theme=night&layout=wrapped" alt="AhmedHossam777's GitHub stats" />
+    <img src="https://gitshine.com/card/AhmedHossam777?theme=night&layout=years" alt="AhmedHossam777's GitHub stats" />
   </a>
 </p>
 
