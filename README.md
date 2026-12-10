@@ -7,11 +7,7 @@
 </p>
 
 
-<p align="center">
-  <a href="https://gitshine.com/stats/AhmedHossam777">
-    <img src="https://gitshine.com/card/AhmedHossam777?theme=night&layout=years" alt="AhmedHossam777's GitHub stats" />
-  </a>
-</p>
+<p><a href="https://gitshine.com/stats/AhmedHossam777"><img src="https://gitshine.com/card/AhmedHossam777?layout=compact&theme=night" width="49%" alt="AhmedHossam777's GitHub compact card"></a> <a href="https://gitshine.com/stats/AhmedHossam777"><img src="https://gitshine.com/card/AhmedHossam777?layout=languages&theme=night" width="49%" alt="AhmedHossam777's GitHub languages card"></a></p>
 
 <h2 align="center">Tech Stack</h2>
 
