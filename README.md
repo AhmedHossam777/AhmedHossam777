@@ -13,6 +13,6 @@
 
 <p align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=js,ts,py,cpp,java,go,nodejs,express,nestjs,spring,react,angular,tailwind,postgres,mysql,mongodb,redis,prisma,rabbitmq,docker,kubernetes,nginx,githubactions,linux,git,vim,vscode,postman,obsidian,md&perline=10" alt="Skills"/>
+    <img src="https://skillicons.dev/icons?i=java,spring,js,ts,py,cpp,go,nodejs,express,nestjs,react,angular,tailwind,postgres,mysql,mongodb,redis,prisma,rabbitmq,docker,kubernetes,nginx,githubactions,linux,git,vim,vscode,postman,obsidian,md&perline=10" alt="Skills"/>
   </a>
 </p>
