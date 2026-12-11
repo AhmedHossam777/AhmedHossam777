@@ -7,7 +7,7 @@
 </p>
 
 
-[![AhmedHossam777's contribution city](https://gitshine.com/card/AhmedHossam777?layout=city)](https://gitshine.com/stats/AhmedHossam777)
+<p><a href="https://gitshine.com/stats/AhmedHossam777"><img src="https://gitshine.com/card/AhmedHossam777?layout=compact&theme=light" width="49%" alt="AhmedHossam777's GitHub compact card"></a> <a href="https://gitshine.com/stats/AhmedHossam777"><img src="https://gitshine.com/card/AhmedHossam777?layout=languages&theme=light" width="49%" alt="AhmedHossam777's GitHub languages card"></a></p>
 
 <h2 align="center">Tech Stack</h2>
 
