@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="244" height="206" viewBox="0 0 244 206" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Go Load Balancer</title>
+<desc id="desc">Routes requests around servers that fail health checks. Go  ·  Prometheus</desc>
+<defs>
+  <radialGradient id="aura" cx=".5" cy=".07" r=".7">
+    <stop stop-color="#20395a"/><stop offset="1" stop-color="#12182d"/>
+  </radialGradient>
+  <path id="spark" d="M0-4.8L1-1 4.8 0 1 1 0 4.8-1 1-4.8 0-1-1Z"/>
+</defs>
+<rect width="239" height="201" rx="14" x="2.5" y="2.5" fill="url(#aura)" stroke="#36405a"/>
+<path d="M216 27l8-8m-8 0h8v8" fill="none" stroke="#9eaacc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#80d6ff">
+  <use xlink:href="#spark" x="55" y="33"/><use xlink:href="#spark" transform="translate(183 69) scale(.68)"/>
+  <circle cx="43" cy="57" r="1.3" opacity=".73"/><circle cx="191" cy="42" r="1.5" opacity=".75"/><circle cx="72" cy="73" r=".9"/><circle cx="169" cy="24" r="1"/>
+</g>
+<g stroke="#82d7fa" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M103 49h31m-26 0c17 0 6-21 21-21h5m-26 21c17 0 6 21 21 21h5"/>
+  <circle cx="88" cy="49" r="15" fill="#1a3456"/>
+  <path d="M81 49h13m-5-5 5 5-5 5" stroke-width="2.5"/>
+  <g fill="#19314f">
+    <rect x="134" y="21" width="34" height="14" rx="4"/>
+    <rect x="134" y="42" width="34" height="14" rx="4"/>
+    <rect x="134" y="63" width="34" height="14" rx="4"/>
+  </g>
+  <path d="M140 28h8m-8 21h8m-8 21h8" stroke="#78a2cb"/>
+</g>
+<g fill="#a2fbdd"><circle cx="161" cy="28" r="2.1"/><circle cx="161" cy="49" r="2.1"/><circle cx="161" cy="70" r="2.1"/></g>
+<g font-family="Arial, 'Liberation Sans', sans-serif" text-anchor="middle">
+ <text x="122" y="106" font-weight="700" font-size="17" letter-spacing="-.3" fill="#fff9f2">Go Load Balancer</text>
+ <g font-size="14" fill="#c8cde4">
+   <text x="122" y="130">Routes requests around</text><text x="122" y="149">servers that fail health checks.</text>
+ </g>
+ <text x="122" y="181" font-size="12.5" font-weight="bold" fill="#80d6ff" letter-spacing=".32">Go  ·  Prometheus</text>
+</g>
+</svg>

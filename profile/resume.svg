@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="111" height="38" viewBox="0 0 111 38" role="img" aria-label="Resume">
+ <rect x=".5" y=".5" width="110" height="37" rx="10" fill="#141b33" stroke="#394260"/>
+ <g transform="translate(13 9)" color="#ffbb9b"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1.5H5q-2 0-2 2v13q0 2 2 2h10q2 0 2-2v-10Z"/><path d="M12 1.5v5h5M7 10h6m-6 4h4"/></g></g>
+ <text x="41" y="24" fill="#f4f2fc" font-family="Arial, 'Liberation Sans', sans-serif" font-size="14.5" font-weight="bold">Resume</text>
+</svg>
