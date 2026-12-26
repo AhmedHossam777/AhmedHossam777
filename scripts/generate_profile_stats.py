@@ -8,7 +8,7 @@ import json
 import os
 import urllib.parse
 import urllib.request
-from datetime import datetime, time, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
 
 USERNAME = "AhmedHossam777"
@@ -42,19 +42,25 @@ def request_json(url: str, token: str, payload: dict | None = None) -> object:
         return json.load(response)
 
 
-def get_public_contribution_total(token: str, created_at: str) -> int:
+def get_public_contribution_stats(token: str, created_at: str) -> dict[str, int]:
     query = """
     query($login: String!, $from: DateTime!, $to: DateTime!) {
       user(login: $login) {
         contributionsCollection(from: $from, to: $to) {
-          contributionCalendar { totalContributions }
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays { date contributionCount }
+            }
+          }
         }
       }
     }
     """
     start = datetime.fromisoformat(created_at.replace("Z", "+00:00")).date()
     end = datetime.now(timezone.utc).date()
-    total = 0
+    contribution_days: dict[str, int] = {}
+    total_contributions = 0
 
     while start <= end:
         window_end = min(start + timedelta(days=179), end)
@@ -76,10 +82,44 @@ def get_public_contribution_total(token: str, created_at: str) -> int:
         if user is None:
             raise RuntimeError(f"GitHub user {USERNAME} was not found")
         collection = user["contributionsCollection"]
-        total += collection["contributionCalendar"]["totalContributions"]
+        calendar = collection["contributionCalendar"]
+        total_contributions += calendar["totalContributions"]
+        for week in calendar["weeks"]:
+            for day in week["contributionDays"]:
+                contribution_date = date.fromisoformat(day["date"])
+                if start <= contribution_date <= window_end:
+                    contribution_days[day["date"]] = day["contributionCount"]
         start = window_end + timedelta(days=1)
 
-    return total
+    current_streak, longest_streak = calculate_streaks(contribution_days, end)
+    return {
+        "contributions": total_contributions,
+        "current_streak": current_streak,
+        "longest_streak": longest_streak,
+    }
+
+
+def calculate_streaks(contribution_days: dict[str, int], today: date) -> tuple[int, int]:
+    counts = {date.fromisoformat(day): count for day, count in contribution_days.items()}
+    first_day = min(counts, default=today)
+    longest_streak = 0
+    streak = 0
+    current_day = first_day
+    while current_day <= today:
+        if counts.get(current_day, 0):
+            streak += 1
+            longest_streak = max(longest_streak, streak)
+        else:
+            streak = 0
+        current_day += timedelta(days=1)
+
+    current_streak = 0
+    current_day = today if counts.get(today, 0) else today - timedelta(days=1)
+    while counts.get(current_day, 0):
+        current_streak += 1
+        current_day -= timedelta(days=1)
+
+    return current_streak, longest_streak
 
 
 def get_public_repositories(token: str) -> list[dict]:
@@ -117,37 +157,37 @@ def get_language_totals(token: str, repositories: list[dict]) -> dict[str, int]:
 def render_stats_svg(stats: dict[str, int], updated: str) -> str:
     metrics = (
         ("Contributions", stats["contributions"]),
-        ("Public repos", stats["repositories"]),
-        ("Stars", stats["stars"]),
+        ("Current streak", stats["current_streak"]),
+        ("Longest streak", stats["longest_streak"]),
     )
     sections = []
-    column_width = 480 / len(metrics)
+    column_width = 740 / len(metrics)
     for index, (label, value) in enumerate(metrics):
         center = 20 + column_width * (index + 0.5)
         sections.append(
-            f'<text x="{center:.1f}" y="91" text-anchor="middle" '
+            f'<text x="{center:.1f}" y="96" text-anchor="middle" '
             f'class="value">{value:,}</text>'
-            f'<text x="{center:.1f}" y="119" text-anchor="middle" '
+            f'<text x="{center:.1f}" y="123" text-anchor="middle" '
             f'class="label">{html.escape(label)}</text>'
         )
         if index:
             x = 20 + column_width * index
             sections.append(f'<path d="M{x:.1f} 65v72" class="divider"/>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" role="img" aria-labelledby="title description">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="178" viewBox="0 0 780 178" role="img" aria-labelledby="title description">
   <title id="title">GitHub stats for {html.escape(USERNAME)}</title>
-  <desc id="description">GitHub contributions, public repositories, and their stars. Updated {html.escape(updated)} UTC.</desc>
+  <desc id="description">{stats["contributions"]:,} GitHub contributions, a current streak of {stats["current_streak"]} days, and a longest streak of {stats["longest_streak"]} days. Updated {html.escape(updated)} UTC.</desc>
   <style>
-    .card {{ fill: #fff; stroke: #d0d7de; }}
-    .title {{ fill: #1f2328; font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-    .value {{ fill: #1f2328; font: 700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-    .label {{ fill: #57606a; font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-    .footer {{ fill: #6e7781; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-    .divider {{ stroke: #d8dee4; }}
+    .card {{ fill: #101820; stroke: #293b46; }}
+    .title {{ fill: #edf5f9; font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    .value {{ fill: #edf5f9; font: 700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    .label {{ fill: #57e5b4; font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    .footer {{ fill: #98aab9; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    .divider {{ stroke: #293b46; }}
   </style>
-  <rect x="0.5" y="0.5" width="519" height="179" rx="10" class="card"/>
-  <text x="20" y="35" class="title">GitHub Stats</text>
+  <rect x="0.5" y="0.5" width="779" height="177" rx="16" class="card"/>
+  <text x="20" y="35" class="title">GitHub Activity</text>
   {''.join(sections)}
-  <text x="20" y="160" class="footer">GitHub activity · Updated {html.escape(updated)} UTC</text>
+  <text x="20" y="158" class="footer">Updated {html.escape(updated)} UTC · Contribution data from GitHub</text>
 </svg>
 """
 
@@ -194,12 +234,8 @@ def main() -> None:
         raise RuntimeError("GITHUB_TOKEN is required to generate profile stats")
 
     user = request_json(f"{API_URL}/users/{USERNAME}", token)
-    contributions = {
-        "contributions": get_public_contribution_total(token, user["created_at"])
-    }
+    contributions = get_public_contribution_stats(token, user["created_at"])
     repositories = get_public_repositories(token)
-    contributions["stars"] = sum(repository["stargazers_count"] for repository in repositories)
-    contributions["repositories"] = len(repositories)
     languages = get_language_totals(token, repositories)
     updated = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 

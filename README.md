@@ -21,10 +21,9 @@
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(max-width: 600px)" srcset="https://streak-stats.demolab.com/?user=AhmedHossam777&amp;theme=dark&amp;hide_border=true&amp;border_radius=16&amp;background=101820&amp;stroke=293B46&amp;ring=57E5B4&amp;fire=57E5B4&amp;currStreakNum=EDF5F9&amp;currStreakLabel=57E5B4&amp;sideNums=EDF5F9&amp;sideLabels=CCD6E2&amp;dates=98AAB9&amp;card_width=420&amp;card_height=178&amp;timezone=Africa%2FCairo&amp;disable_animations=true" />
-    <img src="https://streak-stats.demolab.com/?user=AhmedHossam777&amp;theme=dark&amp;hide_border=true&amp;border_radius=16&amp;background=101820&amp;stroke=293B46&amp;ring=57E5B4&amp;fire=57E5B4&amp;currStreakNum=EDF5F9&amp;currStreakLabel=57E5B4&amp;sideNums=EDF5F9&amp;sideLabels=CCD6E2&amp;dates=98AAB9&amp;card_width=780&amp;card_height=178&amp;timezone=Africa%2FCairo&amp;disable_animations=true" width="774" alt="Total GitHub contributions and current and longest daily streaks for AhmedHossam777" />
-  </picture>
+  <a href="https://github.com/AhmedHossam777?tab=overview">
+    <img src="assets/github-stats.svg" width="780" alt="Total GitHub contributions, current streak, and longest streak for AhmedHossam777" />
+  </a>
 </p>
 
 <p align="center">
