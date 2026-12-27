@@ -20,10 +20,14 @@
   <img src="https://cdn.simpleicons.org/kubernetes/435A75/A2B8D1" width="28" alt="Kubernetes" title="Kubernetes" />
 </p>
 
+<h3 align="center">GitHub stats</h3>
+
 <p align="center">
   <a href="https://github.com/AhmedHossam777?tab=overview">
     <img src="assets/github-stats.svg" width="780" alt="Total GitHub contributions, current streak, and longest streak for AhmedHossam777" />
   </a>
+  <br />
+  <img src="assets/top-langs.svg" width="520" alt="Top programming languages and their percentage usage" />
 </p>
 
 <p align="center">
