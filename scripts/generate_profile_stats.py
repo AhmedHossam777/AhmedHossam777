@@ -156,38 +156,63 @@ def get_language_totals(token: str, repositories: list[dict]) -> dict[str, int]:
 
 def render_stats_svg(stats: dict[str, int], updated: str) -> str:
     metrics = (
-        ("Contributions", stats["contributions"]),
-        ("Current streak", stats["current_streak"]),
-        ("Longest streak", stats["longest_streak"]),
+        ("TOTAL CONTRIBUTIONS", stats["contributions"]),
+        ("CURRENT STREAK", stats["current_streak"]),
+        ("LONGEST STREAK", stats["longest_streak"]),
     )
     sections = []
-    column_width = 740 / len(metrics)
+    panel_width = 237
+    panel_gap = 12
     for index, (label, value) in enumerate(metrics):
-        center = 20 + column_width * (index + 0.5)
+        x = 20 + index * (panel_width + panel_gap)
+        center = x + panel_width / 2
+        formatted_value = f"{value:,}"
         sections.append(
-            f'<text x="{center:.1f}" y="96" text-anchor="middle" '
-            f'class="value">{value:,}</text>'
-            f'<text x="{center:.1f}" y="123" text-anchor="middle" '
-            f'class="label">{html.escape(label)}</text>'
+            f'<rect x="{x}" y="67" width="{panel_width}" height="91" rx="12" class="panel"/>'
+            f'<rect x="{x + 18}" y="83" width="3" height="14" rx="1.5" '
+            f'class="metric-accent accent-{index}"/>'
+            f'<text x="{x + 30}" y="94" class="label">{html.escape(label)}</text>'
+            f'<text x="{center:.1f}" y="137" text-anchor="middle" '
+            f'class="value">{formatted_value}</text>'
         )
-        if index:
-            x = 20 + column_width * index
-            sections.append(f'<path d="M{x:.1f} 65v72" class="divider"/>')
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="178" viewBox="0 0 780 178" role="img" aria-labelledby="title description">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="780" height="202" viewBox="0 0 780 202" role="img" aria-labelledby="title description">
   <title id="title">GitHub stats for {html.escape(USERNAME)}</title>
   <desc id="description">{stats["contributions"]:,} GitHub contributions, a current streak of {stats["current_streak"]} days, and a longest streak of {stats["longest_streak"]} days. Updated {html.escape(updated)} UTC.</desc>
   <style>
-    .card {{ fill: #101820; stroke: #293b46; }}
-    .title {{ fill: #edf5f9; font: 600 18px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-    .value {{ fill: #edf5f9; font: 700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-    .label {{ fill: #57e5b4; font: 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-    .footer {{ fill: #98aab9; font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
-    .divider {{ stroke: #293b46; }}
+    .card {{ fill: url(#surface); stroke: #293b46; }}
+    .panel {{ fill: #141f28; stroke: #293b46; }}
+    .title {{ fill: #edf5f9; font: 600 17px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .3px; }}
+    .eyebrow {{ fill: #98aab9; font: 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: 1.25px; }}
+    .value {{ fill: #edf5f9; font: 700 30px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    .label {{ fill: #aebdc8; font: 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .75px; }}
+    .footer {{ fill: #8396a6; font: 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    .metric-accent {{ fill: #57e5b4; }}
+    .accent-1 {{ fill: #72b7ff; }}
+    .accent-2 {{ fill: #bc9cff; }}
+    .badge {{ fill: #142820; stroke: #28533f; }}
+    .badge-text {{ fill: #88e7bd; font: 600 9px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; letter-spacing: .8px; }}
   </style>
-  <rect x="0.5" y="0.5" width="779" height="177" rx="16" class="card"/>
-  <text x="20" y="35" class="title">GitHub Activity</text>
+  <defs>
+    <linearGradient id="surface" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111d27"/>
+      <stop offset="1" stop-color="#0d151d"/>
+    </linearGradient>
+    <linearGradient id="top-accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#57e5b4"/>
+      <stop offset=".55" stop-color="#72b7ff"/>
+      <stop offset="1" stop-color="#bc9cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="779" height="201" rx="16" class="card"/>
+  <path d="M16 1h748" stroke="url(#top-accent)" stroke-width="2" stroke-linecap="round"/>
+  <text x="20" y="36" class="eyebrow">PROFILE OVERVIEW</text>
+  <text x="20" y="54" class="title">GitHub activity</text>
+  <rect x="661" y="24" width="99" height="25" rx="12.5" class="badge"/>
+  <circle cx="676" cy="36.5" r="3" fill="#57e5b4"/>
+  <text x="686" y="40" class="badge-text">DAILY UPDATE</text>
   {''.join(sections)}
-  <text x="20" y="158" class="footer">Updated {html.escape(updated)} UTC · Contribution data from GitHub</text>
+  <text x="22" y="184" class="footer">Last updated {html.escape(updated)} UTC</text>
+  <text x="758" y="184" text-anchor="end" class="footer">Contribution data by GitHub</text>
 </svg>
 """
 
