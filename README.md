@@ -23,9 +23,7 @@
 <h3 align="center">GitHub stats</h3>
 
 <p align="center">
-  <a href="https://github.com/AhmedHossam777?tab=overview">
-    <img src="assets/github-stats.svg" width="780" alt="Total GitHub contributions, current streak, and longest streak for AhmedHossam777" />
-  </a>
+<img src="https://streak-stats.demolab.com?user=AhmedHossam777&theme=default&hide_border=true" alt="AhmedHossam777's GitHub Stats" />
 </p>
 
 <p align="center">
